@@ -49,12 +49,11 @@ public class MyActivity extends AppCompatActivity {
 
     playButton = rootView.findViewById(R.id.playButton);
     // Set up play button listener to play video then hide play button.
-    playButton.setOnClickListener(
-        view -> {
-          sampleVideoPlayer.enableControls(true);
-          sampleVideoPlayer.play();
-          playButton.setVisibility(View.GONE);
-        });
+    playButton.setOnClickListener(view -> {
+      sampleVideoPlayer.enableControls(true);
+      sampleVideoPlayer.play();
+      playButton.setVisibility(View.GONE);
+    });
     orientVideoDescription(getResources().getConfiguration().orientation);
   }
 

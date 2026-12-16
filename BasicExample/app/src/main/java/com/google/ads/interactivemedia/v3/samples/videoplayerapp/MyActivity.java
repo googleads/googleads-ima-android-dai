@@ -68,29 +68,27 @@ public class MyActivity extends Activity {
     final ScrollView scrollView = findViewById(R.id.logScroll);
     final TextView textView = findViewById(R.id.logText);
 
-    sampleAdsWrapper.setLogger(
-        logMessage -> {
-          Log.i(APP_LOG_TAG, logMessage);
-          if (textView != null) {
-            textView.append(logMessage);
-          }
-          if (scrollView != null) {
-            scrollView.post(() -> scrollView.fullScroll(View.FOCUS_DOWN));
-          }
-        });
+    sampleAdsWrapper.setLogger(logMessage -> {
+      Log.i(APP_LOG_TAG, logMessage);
+      if (textView != null) {
+        textView.append(logMessage);
+      }
+      if (scrollView != null) {
+        scrollView.post(() -> scrollView.fullScroll(View.FOCUS_DOWN));
+      }
+    });
 
     // Set up play button listener to play video then hide play button.
-    playButton.setOnClickListener(
-        view -> {
-          if (contentHasStarted) {
-            sampleVideoPlayer.play();
-          } else {
-            contentHasStarted = true;
-            sampleVideoPlayer.enableControls(true);
-            sampleAdsWrapper.requestAndPlayAds();
-          }
-          playButton.setVisibility(View.GONE);
-        });
+    playButton.setOnClickListener(view -> {
+      if (contentHasStarted) {
+        sampleVideoPlayer.play();
+      } else {
+        contentHasStarted = true;
+        sampleVideoPlayer.enableControls(true);
+        sampleAdsWrapper.requestAndPlayAds();
+      }
+      playButton.setVisibility(View.GONE);
+    });
     orientVideoDescription(getResources().getConfiguration().orientation);
   }
 

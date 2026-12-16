@@ -203,31 +203,29 @@ public class MyActivity extends AppCompatActivity {
           forceHeight.constrainHeight(R.id.dummyScrollContent, displayMetrics.heightPixels);
           forceHeight.applyTo(constraintLayout);
 
-          sampleAdsWrapper.setLogger(
-              logMessage -> {
-                Log.i(APP_LOG_TAG, logMessage);
-                if (logTextView != null) {
-                  logTextView.append(logMessage);
-                }
-              });
+          sampleAdsWrapper.setLogger(logMessage -> {
+            Log.i(APP_LOG_TAG, logMessage);
+            if (logTextView != null) {
+              logTextView.append(logMessage);
+            }
+          });
 
           // Set up play button listener to play video then hide play button.
-          playButton.setOnClickListener(
-              view -> {
-                hidePlayButton();
-                if (contentHasStarted) {
-                  videoPlayer.play();
-                  return;
-                }
-                contentHasStarted = true;
-                long bookMarkTime = 0;
-                if (bookmarks.containsKey(videoListItem.getId())) {
-                  bookMarkTime = bookmarks.get(videoListItem.getId());
-                }
-                videoPlayer.enableControls(true);
-                videoPlayer.setCanSeek(true);
-                sampleAdsWrapper.requestAndPlayAds(videoListItem, bookMarkTime);
-              });
+          playButton.setOnClickListener(view -> {
+            hidePlayButton();
+            if (contentHasStarted) {
+              videoPlayer.play();
+              return;
+            }
+            contentHasStarted = true;
+            long bookMarkTime = 0;
+            if (bookmarks.containsKey(videoListItem.getId())) {
+              bookMarkTime = bookmarks.get(videoListItem.getId());
+            }
+            videoPlayer.enableControls(true);
+            videoPlayer.setCanSeek(true);
+            sampleAdsWrapper.requestAndPlayAds(videoListItem, bookMarkTime);
+          });
 
           orientVideoDescription(getResources().getConfiguration().orientation);
         }

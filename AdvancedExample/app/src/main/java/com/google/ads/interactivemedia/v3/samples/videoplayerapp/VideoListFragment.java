@@ -178,13 +178,12 @@ public class VideoListFragment extends Fragment {
         new VideoListAdapter(rootView.getContext(), R.layout.video_item, getVideoListItems());
     listView.setAdapter(videoListAdapter);
 
-    listView.setOnItemClickListener(
-        (parent, view, position, id) -> {
-          VideoListItem item = (VideoListItem) listView.getItemAtPosition(position);
-          if (listener != null && item != null) {
-            listener.onVideoSelected(item);
-          }
-        });
+    listView.setOnItemClickListener((parent, view, position, id) -> {
+      VideoListItem item = (VideoListItem) listView.getItemAtPosition(position);
+      if (listener != null && item != null) {
+        listener.onVideoSelected(item);
+      }
+    });
 
     return rootView;
   }

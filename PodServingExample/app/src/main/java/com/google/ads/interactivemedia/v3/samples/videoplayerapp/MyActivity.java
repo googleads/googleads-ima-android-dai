@@ -86,12 +86,11 @@ public class MyActivity extends Activity {
     sampleAdsWrapper.setFallbackUrl(DEFAULT_STREAM_URL);
 
     // Set up play button listener to play video then hide play button.
-    playButton.setOnClickListener(
-        view -> {
-          sampleVideoPlayer.enableControls(true);
-          sampleAdsWrapper.requestAndPlayAds();
-          playButton.setVisibility(View.GONE);
-        });
+    playButton.setOnClickListener(view -> {
+      sampleVideoPlayer.enableControls(true);
+      sampleAdsWrapper.requestAndPlayAds();
+      playButton.setVisibility(View.GONE);
+    });
     updateVideoDescriptionVisibility();
   }
 
